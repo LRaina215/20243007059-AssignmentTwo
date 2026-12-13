@@ -1,0 +1,15 @@
+*.iml
+.gradle
+/local.properties
+/.idea/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+
+# Assignment files from Canvas
+/COMPX202-Y05853_Assignment Two Specifications.pdf
+/Resources-1.zip
+/Screenshots and diagrams.zip
+/Submission Requirements.docx
