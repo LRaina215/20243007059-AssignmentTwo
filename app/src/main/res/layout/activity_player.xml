@@ -71,6 +71,7 @@
                 android:id="@+id/rb_grey"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_weight="1"
                 android:text="Grey"
                 android:textAppearance="?android:attr/textAppearanceLarge"
                 android:textColor="@color/black" />
@@ -79,6 +80,7 @@
                 android:id="@+id/rb_blue"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_weight="1"
                 android:text="Blue"
                 android:textAppearance="?android:attr/textAppearanceLarge"
                 android:textColor="@color/black" />
@@ -87,6 +89,7 @@
                 android:id="@+id/rb_orange"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_weight="1"
                 android:text="Orange"
                 android:textAppearance="?android:attr/textAppearanceLarge"
                 android:textColor="@color/black" />
@@ -95,6 +98,7 @@
                 android:id="@+id/rb_green"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_weight="1"
                 android:text="Green"
                 android:textAppearance="?android:attr/textAppearanceLarge"
                 android:textColor="@color/black" />
@@ -103,6 +107,7 @@
                 android:id="@+id/rb_purple"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_weight="1"
                 android:text="Purple"
                 android:textAppearance="?android:attr/textAppearanceLarge"
                 android:textColor="@color/black" />
@@ -111,6 +116,7 @@
                 android:id="@+id/rb_pink"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_weight="1"
                 android:text="Pink"
                 android:textAppearance="?android:attr/textAppearanceLarge"
                 android:textColor="@color/black" />
