@@ -24,10 +24,12 @@
         <activity
             android:name=".GameActivity"
             android:exported="false"
+            android:noHistory="true"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".PlayerActivity"
             android:exported="false"
+            android:noHistory="true"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".LeaderboardActivity"

@@ -135,6 +135,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:backgroundTint="@color/purple"
+            android:onClick="onclickSubmit"
             android:text="Submit"
             android:textAppearance="?android:attr/textAppearanceLarge"
             android:textColor="@color/white"
