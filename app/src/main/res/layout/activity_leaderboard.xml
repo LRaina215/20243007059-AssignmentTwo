@@ -24,6 +24,7 @@
         android:textAppearance="@style/TextAppearance.AppCompat.Headline"
         android:textColor="@color/purple" />
 
+    <!-- Each rank has a matching avatar, name and score. Unused rows stay empty. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"

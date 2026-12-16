@@ -16,6 +16,7 @@
         android:scaleType="centerInside"
         android:src="@drawable/img_wakamole_text" />
 
+    <!-- PlayerActivity fills in the score from the completed game. -->
     <TextView
         android:id="@+id/tv_playerscore"
         android:layout_width="match_parent"
@@ -61,6 +62,7 @@
             android:textAppearance="@style/TextAppearance.AppCompat.Headline"
             android:textColor="@color/purple" />
 
+        <!-- Equal weights let all six colours fit on shorter screens. -->
         <RadioGroup
             android:id="@+id/rg_avatar"
             android:layout_width="match_parent"

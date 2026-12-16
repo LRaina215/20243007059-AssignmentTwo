@@ -8,6 +8,7 @@
     android:orientation="vertical"
     tools:context=".GameActivity">
 
+    <!-- GameLogic updates the time and score above the grid. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -51,6 +52,7 @@
 
     </LinearLayout>
 
+    <!-- Holes 01 to 09 run from left to right, starting at the top. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"

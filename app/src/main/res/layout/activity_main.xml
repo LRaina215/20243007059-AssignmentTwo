@@ -9,6 +9,7 @@
     android:orientation="vertical"
     tools:context=".MainActivity">
 
+    <!-- The banner takes most of the height. The two buttons share the rest. -->
     <ImageView
         android:layout_width="match_parent"
         android:layout_height="0dp"

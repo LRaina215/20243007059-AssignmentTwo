@@ -11,23 +11,26 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.Random;
 
+/** Runs one round and sends the score to PlayerActivity when time runs out. */
 public class GameLogic {
 
-    private static final long MOLE_DISPLAY_TIME = 1000;
-    private static final long GAME_DURATION = 30000;
+    private static final long MILLIS_PER_SECOND = 1000;
+    private static final long MOLE_DISPLAY_TIME = MILLIS_PER_SECOND;
+    private static final long GAME_DURATION = 30 * MILLIS_PER_SECOND;
 
-    private int currentScore;
-    private int timeRemaining;
-    private int currentMoleIndex = -1;
-    private final Handler moleHandler = new Handler(Looper.getMainLooper());
-    private Runnable moleRunnable;
-    private CountDownTimer gameTimer;
-    private final Random random = new Random();
+    private final Context context;
     private final ArrayList<Mole> moles = new ArrayList<>();
     private final TextView scoreTextView;
     private final TextView timerTextView;
+    private final Random random = new Random();
+    private final Handler moleHandler = new Handler(Looper.getMainLooper());
+
+    private Runnable moleRunnable;
+    private CountDownTimer gameTimer;
+    private int currentScore;
+    private int timeRemaining;
+    private int currentMoleIndex = -1;
     private boolean isGameRunning;
-    private final Context context;
 
     public GameLogic(Context context, ArrayList<ImageView> moleViews,
                      TextView scoreText, TextView timerText) {
@@ -38,14 +41,16 @@ public class GameLogic {
         for (int i = 0; i < moleViews.size(); i++) {
             Mole mole = new Mole(i, moleViews.get(i));
             moles.add(mole);
-            mole.getImageView().setOnClickListener(view -> {
-                if (isGameRunning && mole.isVisible()) {
-                    // Hide it straight away so a second tap cannot score again.
-                    hideMole();
-                    currentScore++;
-                    updateScoreText();
-                }
-            });
+            mole.getImageView().setOnClickListener(view -> hitMole(mole));
+        }
+    }
+
+    private void hitMole(Mole mole) {
+        if (isGameRunning && mole.isVisible()) {
+            // Hide the mole immediately so a second tap cannot score again.
+            hideMole();
+            currentScore++;
+            updateScoreText();
         }
     }
 
@@ -58,11 +63,11 @@ public class GameLogic {
     }
 
     public void startTimer() {
-        gameTimer = new CountDownTimer(GAME_DURATION, 1000) {
+        gameTimer = new CountDownTimer(GAME_DURATION, MILLIS_PER_SECOND) {
             @Override
             public void onTick(long millisUntilFinished) {
                 // Round up so the last second still shows 1.
-                timeRemaining = (int) ((millisUntilFinished + 999) / 1000);
+                timeRemaining = (int) ((millisUntilFinished - 1) / MILLIS_PER_SECOND) + 1;
                 timerTextView.setText("Time: " + timeRemaining);
             }
 
@@ -73,7 +78,7 @@ public class GameLogic {
                 stopGame();
 
                 Intent intent = new Intent(context, PlayerActivity.class);
-                intent.putExtra("final_score", currentScore);
+                intent.putExtra(PlayerActivity.EXTRA_FINAL_SCORE, currentScore);
                 context.startActivity(intent);
             }
         };
@@ -85,6 +90,8 @@ public class GameLogic {
             @Override
             public void run() {
                 hideMole();
+
+                // Pick a different hole so the player can see each move.
                 int index = random.nextInt(moles.size());
                 while (index == currentMoleIndex) {
                     index = random.nextInt(moles.size());
@@ -117,6 +124,7 @@ public class GameLogic {
     }
 
     public void stopGame() {
+        // Both the timer and the activity can end the same round.
         if (!isGameRunning) {
             return;
         }

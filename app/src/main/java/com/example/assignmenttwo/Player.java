@@ -2,6 +2,7 @@ package com.example.assignmenttwo;
 
 import android.graphics.drawable.Drawable;
 
+/** Each submitted round is a separate entry, even if the name is repeated. */
 public class Player {
 
     private final String playerName;

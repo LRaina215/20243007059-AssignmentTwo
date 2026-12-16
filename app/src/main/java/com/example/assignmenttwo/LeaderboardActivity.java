@@ -25,6 +25,10 @@ public class LeaderboardActivity extends AppCompatActivity {
             return insets;
         });
 
+        showScores();
+    }
+
+    private void showScores() {
         // The same index in each array belongs to one row.
         int[] avatarIds = {R.id.iv_leaderboard_avatar1, R.id.iv_leaderboard_avatar2,
                 R.id.iv_leaderboard_avatar3, R.id.iv_leaderboard_avatar4, R.id.iv_leaderboard_avatar5};

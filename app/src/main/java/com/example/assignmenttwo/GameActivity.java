@@ -27,16 +27,16 @@ public class GameActivity extends AppCompatActivity {
             return insets;
         });
 
+        // Keep the holes in the same order as the three rows in activity_game.xml.
+        int[] holeIds = {
+                R.id.iv_without_mole_01, R.id.iv_without_mole_02, R.id.iv_without_mole_03,
+                R.id.iv_without_mole_04, R.id.iv_without_mole_05, R.id.iv_without_mole_06,
+                R.id.iv_without_mole_07, R.id.iv_without_mole_08, R.id.iv_without_mole_09
+        };
         ArrayList<ImageView> moleViews = new ArrayList<>();
-        moleViews.add(findViewById(R.id.iv_without_mole_01));
-        moleViews.add(findViewById(R.id.iv_without_mole_02));
-        moleViews.add(findViewById(R.id.iv_without_mole_03));
-        moleViews.add(findViewById(R.id.iv_without_mole_04));
-        moleViews.add(findViewById(R.id.iv_without_mole_05));
-        moleViews.add(findViewById(R.id.iv_without_mole_06));
-        moleViews.add(findViewById(R.id.iv_without_mole_07));
-        moleViews.add(findViewById(R.id.iv_without_mole_08));
-        moleViews.add(findViewById(R.id.iv_without_mole_09));
+        for (int i = 0; i < holeIds.length; i++) {
+            moleViews.add(findViewById(holeIds[i]));
+        }
 
         TextView scoreText = findViewById(R.id.tv_score_text);
         TextView timerText = findViewById(R.id.tv_timer_text);
@@ -51,7 +51,7 @@ public class GameActivity extends AppCompatActivity {
 
     @Override
     protected void onPause() {
-        // Back can be pressed just before the timer finishes.
+        // Cancel the timer before the Back animation finishes.
         if (isFinishing()) {
             gameLogic.stopGame();
         }

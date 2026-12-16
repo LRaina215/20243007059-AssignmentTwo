@@ -2,6 +2,7 @@ package com.example.assignmenttwo;
 
 import java.util.ArrayList;
 
+/** Both activities share one top-five list while the app is running. */
 public class Leaderboard {
 
     private static final int MAX_LEADERBOARD_SIZE = 5;
@@ -33,6 +34,6 @@ public class Leaderboard {
     }
 
     public ArrayList<Player> getLeaderboard() {
-        return new ArrayList<>(leaderboard);
+        return leaderboard;
     }
 }

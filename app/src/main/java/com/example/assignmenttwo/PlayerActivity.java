@@ -16,6 +16,8 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class PlayerActivity extends AppCompatActivity {
 
+    public static final String EXTRA_FINAL_SCORE = "final_score";
+
     private TextView tv_playerscore;
     private EditText et_playername;
     private RadioGroup rg_avatar;
@@ -38,7 +40,7 @@ public class PlayerActivity extends AppCompatActivity {
         rg_avatar = findViewById(R.id.rg_avatar);
         leaderboardInstance = Leaderboard.getInstance();
 
-        finalScore = getIntent().getIntExtra("final_score", 0);
+        finalScore = getIntent().getIntExtra(EXTRA_FINAL_SCORE, 0);
         tv_playerscore.setText("Score: " + finalScore);
     }
 
@@ -49,30 +51,35 @@ public class PlayerActivity extends AppCompatActivity {
             return;
         }
 
-        int selected = rg_avatar.getCheckedRadioButtonId();
-        int avatar;
-        if (selected == R.id.rb_grey) {
-            avatar = R.drawable.img_grey_mole;
-        } else if (selected == R.id.rb_blue) {
-            avatar = R.drawable.img_blue_mole;
-        } else if (selected == R.id.rb_orange) {
-            avatar = R.drawable.img_orange_mole;
-        } else if (selected == R.id.rb_green) {
-            avatar = R.drawable.img_green_mole;
-        } else if (selected == R.id.rb_purple) {
-            avatar = R.drawable.img_purple_mole;
-        } else if (selected == R.id.rb_pink) {
-            avatar = R.drawable.img_pink_mole;
-        } else {
+        int avatar = getSelectedAvatar();
+        if (avatar == 0) {
             Toast.makeText(this, "Choose an avatar colour", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        view.setEnabled(false);
         Player player = new Player(name, getDrawable(avatar), finalScore);
         leaderboardInstance.updateLeaderboard(player);
 
         Intent intent = new Intent(this, LeaderboardActivity.class);
         startActivity(intent);
+    }
+
+    // Return the matching image resource, or 0 if no colour is selected.
+    private int getSelectedAvatar() {
+        int selected = rg_avatar.getCheckedRadioButtonId();
+        if (selected == R.id.rb_grey) {
+            return R.drawable.img_grey_mole;
+        } else if (selected == R.id.rb_blue) {
+            return R.drawable.img_blue_mole;
+        } else if (selected == R.id.rb_orange) {
+            return R.drawable.img_orange_mole;
+        } else if (selected == R.id.rb_green) {
+            return R.drawable.img_green_mole;
+        } else if (selected == R.id.rb_purple) {
+            return R.drawable.img_purple_mole;
+        } else if (selected == R.id.rb_pink) {
+            return R.drawable.img_pink_mole;
+        }
+        return 0;
     }
 }

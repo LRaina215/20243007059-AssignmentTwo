@@ -24,6 +24,7 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
+    // The two menu buttons call these methods through android:onClick.
     public void onClickPlay(View view) {
         Intent intent = new Intent(this, GameActivity.class);
         startActivity(intent);
