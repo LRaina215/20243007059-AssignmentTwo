@@ -50,6 +50,15 @@ public class GameActivity extends AppCompatActivity {
     }
 
     @Override
+    protected void onPause() {
+        // Back can be pressed just before the timer finishes.
+        if (isFinishing()) {
+            gameLogic.stopGame();
+        }
+        super.onPause();
+    }
+
+    @Override
     protected void onStop() {
         gameLogic.stopGame();
         super.onStop();

@@ -1,6 +1,8 @@
 package com.example.assignmenttwo;
 
 import android.content.Context;
+import android.content.Intent;
+import android.os.CountDownTimer;
 import android.os.Handler;
 import android.os.Looper;
 import android.widget.ImageView;
@@ -12,11 +14,14 @@ import java.util.Random;
 public class GameLogic {
 
     private static final long MOLE_DISPLAY_TIME = 1000;
+    private static final long GAME_DURATION = 30000;
 
     private int currentScore;
+    private int timeRemaining;
     private int currentMoleIndex = -1;
     private final Handler moleHandler = new Handler(Looper.getMainLooper());
     private Runnable moleRunnable;
+    private CountDownTimer gameTimer;
     private final Random random = new Random();
     private final ArrayList<Mole> moles = new ArrayList<>();
     private final TextView scoreTextView;
@@ -48,7 +53,31 @@ public class GameLogic {
         currentScore = 0;
         isGameRunning = true;
         updateScoreText();
+        startTimer();
         startMoleLoop();
+    }
+
+    public void startTimer() {
+        gameTimer = new CountDownTimer(GAME_DURATION, 1000) {
+            @Override
+            public void onTick(long millisUntilFinished) {
+                // Round up so the last second still shows 1.
+                timeRemaining = (int) ((millisUntilFinished + 999) / 1000);
+                timerTextView.setText("Time: " + timeRemaining);
+            }
+
+            @Override
+            public void onFinish() {
+                timeRemaining = 0;
+                timerTextView.setText("Time: 0");
+                stopGame();
+
+                Intent intent = new Intent(context, PlayerActivity.class);
+                intent.putExtra("final_score", currentScore);
+                context.startActivity(intent);
+            }
+        };
+        gameTimer.start();
     }
 
     private void startMoleLoop() {
@@ -88,7 +117,11 @@ public class GameLogic {
     }
 
     public void stopGame() {
+        if (!isGameRunning) {
+            return;
+        }
         isGameRunning = false;
+        gameTimer.cancel();
         stopMoleLoop();
     }
 }
